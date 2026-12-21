@@ -174,6 +174,7 @@ window.loadAssets = function() {
     StairRail.position.x = 4;
 
     scene.add(StairRail);
+
     console.log("test");
     console.log("Test 2");
     console.log("Test 5");
