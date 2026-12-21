@@ -1,0 +1,342 @@
+window.checkCollision = function() {
+
+    // floor catch
+    if (yawObject.position.y <= -8 &&
+        yawObject.position.x >= floor1.position.x - 8 &&
+        yawObject.position.x <= floor1.position.x + 8 &&
+        yawObject.position.z >= floor1.position.z - 8 &&
+        yawObject.position.z <= floor1.position.z + 8 &&
+        yawObject.position.y >= floor1.position.y - 2 &&
+        yawObject.position.y <= floor1.position.y + 2) {
+        yawObject.position.y = -8;
+        velocityY = 0;
+    }
+
+    // wall blocks
+    if (yawObject.position.z >= frontwall.position.z - 0.6 &&
+        yawObject.position.z <= frontwall.position.z + 0.6 &&
+        yawObject.position.x >= frontwall.position.x - 7.5 &&
+        yawObject.position.x <= frontwall.position.x + 7.5 &&
+        yawObject.position.y >= frontwall.position.y - 7.5 &&
+        yawObject.position.y <= frontwall.position.y + 7.5) {
+        
+        if (yawObject.position.z <=  frontwall.position.z + 0.6 && yawObject.position.z >= frontwall.position.z) {
+            yawObject.position.z = frontwall.position.z + 0.61;
+        }
+        else if (yawObject.position.z <= 0) {
+            yawObject.position.z = frontwall.position.z - 0.61;
+            
+        }
+        else {
+            yawObject.position.z = yawObject.position.z;
+        }
+
+    }
+
+    if (yawObject.position.z >= sideWall.position.z - 7.5 &&
+        yawObject.position.z <= sideWall.position.z + 7.5 &&
+        yawObject.position.x >= sideWall.position.x - 0.52 &&
+        yawObject.position.x <= sideWall.position.x + 0.52 &&
+        yawObject.position.y >= sideWall.position.y - 7.0 &&
+        yawObject.position.y <= sideWall.position.y + 7.0) {
+        if (yawObject.position.x >= sideWall.position.x) {
+            yawObject.position.x = sideWall.position.x + 0.52;
+        }
+        else {
+            yawObject.position.x = sideWall.position.x - 0.52;
+        }
+    }
+
+    // ceiling left, top
+    if (yawObject.position.x >= ceilLeft.position.x - 4.5 &&
+        yawObject.position.x <= ceilLeft.position.x + 4.5 &&
+        yawObject.position.z >= ceilLeft.position.z - 7.5 &&
+        yawObject.position.z <= ceilLeft.position.z + 7.5 &&
+        yawObject.position.y >= ceilLeft.position.y + 0.2 &&
+        yawObject.position.y <= ceilLeft.position.y + 2.5 &&
+        velocityY <= 0) {
+        yawObject.position.y = ceilLeft.position.y + 2.5;
+        velocityY = 0;
+    }
+
+    // ceiling left, underside
+    if (yawObject.position.x >= ceilLeft.position.x - 4.5 &&
+        yawObject.position.x <= ceilLeft.position.x + 4.5 &&
+        yawObject.position.z >= ceilLeft.position.z - 7.5 &&
+        yawObject.position.z <= ceilLeft.position.z + 7.5 &&
+        yawObject.position.y >= ceilLeft.position.y - 0.5 &&
+        yawObject.position.y <= ceilLeft.position.y + 0.5 &&
+        velocityY > 0) {
+        yawObject.position.y = ceilLeft.position.y - 0.5;
+        velocityY = 0;
+    }
+
+    // ceiling left, sides
+    if (yawObject.position.y >= ceilLeft.position.y - 0.5 &&
+        yawObject.position.y <= ceilLeft.position.y + 0.5 &&
+        yawObject.position.x >= ceilLeft.position.x - 4.5 &&
+        yawObject.position.x <= ceilLeft.position.x + 4.5 &&
+        yawObject.position.z >= ceilLeft.position.z - 7.5 &&
+        yawObject.position.z <= ceilLeft.position.z + 7.5) {
+
+        if (Math.abs(yawObject.position.z - ceilLeft.position.z) > Math.abs(yawObject.position.x - ceilLeft.position.x)) {
+            if (yawObject.position.z > ceilLeft.position.z) {
+                yawObject.position.z = ceilLeft.position.z + 7.5;
+            } else {
+                yawObject.position.z = ceilLeft.position.z - 7.5;
+            }
+        } else {
+            if (yawObject.position.x > ceilLeft.position.x) {
+                yawObject.position.x = ceilLeft.position.x + 4.25;
+            } else {
+                yawObject.position.x = ceilLeft.position.x - 4.25;
+            }
+        }
+    }
+
+    // ceiling right, top
+    if (yawObject.position.x >= ceilRight.position.x - 0.5 &&
+        yawObject.position.x <= ceilRight.position.x + 0.5 &&
+        yawObject.position.z >= ceilRight.position.z - 7.5 &&
+        yawObject.position.z <= ceilRight.position.z + 7.5 &&
+        yawObject.position.y >= ceilRight.position.y + 0.2 &&
+        yawObject.position.y <= ceilRight.position.y + 2.75 &&
+        velocityY <= 0) {
+        yawObject.position.y = ceilRight.position.y + 2.75;
+        velocityY = 0;
+    }
+
+    // ceiling right, underside
+    if (yawObject.position.x >= ceilRight.position.x - 0.5 &&
+        yawObject.position.x <= ceilRight.position.x + 0.5 &&
+        yawObject.position.z >= ceilRight.position.z - 7.5 &&
+        yawObject.position.z <= ceilRight.position.z + 7.5 &&
+        yawObject.position.y >= ceilRight.position.y - 0.5 &&
+        yawObject.position.y <= ceilRight.position.y + 0.5 &&
+        velocityY > 0) {
+        yawObject.position.y = ceilRight.position.y - 0.5;
+        velocityY = 0;
+    }
+
+    // ceiling right, sides
+    if (yawObject.position.y >= ceilRight.position.y - 0.5 &&
+        yawObject.position.y <= ceilRight.position.y + 0.5 &&
+        yawObject.position.x >= ceilRight.position.x - 0.5 &&
+        yawObject.position.x <= ceilRight.position.x + 0.5 &&
+        yawObject.position.z >= ceilRight.position.z - 7.5 &&
+        yawObject.position.z <= ceilRight.position.z + 7.5) {
+
+        if (Math.abs(yawObject.position.z - ceilRight.position.z) > Math.abs(yawObject.position.x - ceilRight.position.x)) {
+            if (yawObject.position.z > ceilRight.position.z) {
+                yawObject.position.z = ceilRight.position.z + 7.5;
+            } else {
+                yawObject.position.z = ceilRight.position.z - 7.5;
+            }
+        } else {
+            if (yawObject.position.x > ceilRight.position.x) {
+                yawObject.position.x = ceilRight.position.x + 0.25;
+            } else {
+                yawObject.position.x = ceilRight.position.x - 0.25;
+            }
+        }
+    }
+
+    // ceiling back, top
+    if (yawObject.position.x >= ceilBack.position.x - 3.25 &&
+        yawObject.position.x <= ceilBack.position.x + 3.25 &&
+        yawObject.position.z >= ceilBack.position.z - 4.25 &&
+        yawObject.position.z <= ceilBack.position.z + 4.25 &&
+        yawObject.position.y >= ceilBack.position.y + 0.2 &&
+        yawObject.position.y <= ceilBack.position.y + 2.75 &&
+        velocityY <= 0) {
+        yawObject.position.y = ceilBack.position.y + 2.75;
+        velocityY = 0;
+    }
+
+    // ceiling back, underside
+    if (yawObject.position.x >= ceilBack.position.x - 3.25 &&
+        yawObject.position.x <= ceilBack.position.x + 3.25 &&
+        yawObject.position.z >= ceilBack.position.z - 4.25 &&
+        yawObject.position.z <= ceilBack.position.z + 4.25 &&
+        yawObject.position.y >= ceilBack.position.y - 0.5 &&
+        yawObject.position.y <= ceilBack.position.y + 0.5 &&
+        velocityY > 0) {
+        yawObject.position.y = ceilBack.position.y - 0.5;
+        velocityY = 0;
+    }
+
+    // ceiling back, sides
+    if (yawObject.position.y >= ceilBack.position.y - 0.5 &&
+        yawObject.position.y <= ceilBack.position.y + 0.5 &&
+        yawObject.position.x >= ceilBack.position.x - 3.25 &&
+        yawObject.position.x <= ceilBack.position.x + 3.25 &&
+        yawObject.position.z >= ceilBack.position.z - 4.25 &&
+        yawObject.position.z <= ceilBack.position.z + 4.25) {
+
+        if (Math.abs(yawObject.position.z - ceilBack.position.z) > Math.abs(yawObject.position.x - ceilBack.position.x)) {
+            if (yawObject.position.z > ceilBack.position.z) {
+                yawObject.position.z = ceilBack.position.z + 4.25;
+            } else {
+                yawObject.position.z = ceilBack.position.z - 4.25;
+            }
+        } else {
+            if (yawObject.position.x > ceilBack.position.x) {
+                yawObject.position.x = ceilBack.position.x + 3;
+            } else {
+                yawObject.position.x = ceilBack.position.x - 3;
+            }
+        }
+    }
+
+    // ceiling front, top
+    if (yawObject.position.x >= ceilFront.position.x - 3.25 &&
+        yawObject.position.x <= ceilFront.position.x + 3.25 &&
+        yawObject.position.z >= ceilFront.position.z - 0.25 &&
+        yawObject.position.z <= ceilFront.position.z + 0.25 &&
+        yawObject.position.y >= ceilFront.position.y + 0.2 &&
+        yawObject.position.y <= ceilFront.position.y + 2.75 &&
+        velocityY <= 0) {
+        yawObject.position.y = ceilFront.position.y + 2.75;
+        velocityY = 0;
+    }
+
+    // ceiling front, underside
+    if (yawObject.position.x >= ceilFront.position.x - 3.25 &&
+        yawObject.position.x <= ceilFront.position.x + 3.25 &&
+        yawObject.position.z >= ceilFront.position.z - 0.25 &&
+        yawObject.position.z <= ceilFront.position.z + 0.25 &&
+        yawObject.position.y >= ceilFront.position.y - 0.5 &&
+        yawObject.position.y <= ceilFront.position.y + 0.5 &&
+        velocityY > 0) {
+        yawObject.position.y = ceilFront.position.y - 0.5;
+        velocityY = 0;
+    }
+
+    // ceiling front, sides
+    if (yawObject.position.y >= ceilFront.position.y - 0.5 &&
+        yawObject.position.y <= ceilFront.position.y + 0.5 &&
+        yawObject.position.x >= ceilFront.position.x - 3.25 &&
+        yawObject.position.x <= ceilFront.position.x + 3.25 &&
+        yawObject.position.z >= ceilFront.position.z - 0.25 &&
+        yawObject.position.z <= ceilFront.position.z + 0.25) {
+
+        if (Math.abs(yawObject.position.z - ceilFront.position.z) > Math.abs(yawObject.position.x - ceilFront.position.x)) {
+            if (yawObject.position.z > ceilFront.position.z) {
+                yawObject.position.z = ceilFront.position.z + 0.25;
+            } else {
+                yawObject.position.z = ceilFront.position.z - 0.25;
+            }
+        } else {
+            if (yawObject.position.x > ceilFront.position.x) {
+                yawObject.position.x = ceilFront.position.x + 3;
+            } else {
+                yawObject.position.x = ceilFront.position.x - 3;
+            }
+        }
+    }
+
+    // stairs catch, resolve against the nearest matching stair only
+    let nearestIndex = -1;
+    let nearestDist = Infinity;
+
+    for (let i = 0; i < stairs.length; i++) {
+
+        // not near this step, skip
+        if (yawObject.position.x < stairs[i].position.x - 0.25 ||
+            yawObject.position.x > stairs[i].position.x + 0.25 ||
+            yawObject.position.z < stairs[i].position.z - 0.75 ||
+            yawObject.position.z > stairs[i].position.z + 0.75 ||
+            yawObject.position.y < stairs[i].position.y - 0.25 ||
+            yawObject.position.y > stairs[i].position.y + 2.75) {
+            continue;
+        }
+
+        const dx = yawObject.position.x - stairs[i].position.x;
+        const dy = yawObject.position.y - stairs[i].position.y;
+        const dz = yawObject.position.z - stairs[i].position.z;
+        const dist = dx * dx + dy * dy + dz * dz;
+
+        if (dist < nearestDist) {
+            nearestDist = dist;
+            nearestIndex = i;
+        }
+    }
+
+    if (nearestIndex !== -1) {
+        const i = nearestIndex;
+
+        // top
+        if (velocityY <= 0 &&
+            yawObject.position.y >= stairs[i].position.y + 0.2) {
+            yawObject.position.y = stairs[i].position.y + 2.75;
+            velocityY = 0;
+        }
+
+        // underside
+        else if (velocityY > 0 &&
+            yawObject.position.y <= stairs[i].position.y + 0.25) {
+            yawObject.position.y = stairs[i].position.y - 0.25;
+            velocityY = -0.01;
+        }
+
+        // sides
+        else {
+            if (Math.abs(yawObject.position.z - stairs[i].position.z) > Math.abs(yawObject.position.x - stairs[i].position.x)) {
+                if (yawObject.position.z > stairs[i].position.z) {
+                    yawObject.position.z = stairs[i].position.z + 0.75;
+                } else {
+                    yawObject.position.z = stairs[i].position.z - 0.75;
+                }
+            } else {
+                if (yawObject.position.x > stairs[i].position.x) {
+                    yawObject.position.x = stairs[i].position.x + 0.25;
+                } else {
+                    yawObject.position.x = stairs[i].position.x - 0.25;
+                }
+            }
+        }
+    }
+
+    // guides catch
+    for (let i = 0; i < wallGuides.length; i++) {
+
+        // not near this guide, skip
+        if (yawObject.position.x < wallGuides[i].position.x - 0.15 ||
+            yawObject.position.x > wallGuides[i].position.x + 0.15 ||
+            yawObject.position.z < wallGuides[i].position.z - 0.3 ||
+            yawObject.position.z > wallGuides[i].position.z + 0.3 ||
+            yawObject.position.y < wallGuides[i].position.y - 2 ||
+            yawObject.position.y > wallGuides[i].position.y + 2) {
+            continue;
+        }
+
+        // push out, shortest side
+        if (Math.abs(yawObject.position.z - wallGuides[i].position.z) > Math.abs(yawObject.position.x - wallGuides[i].position.x)) {
+            if (yawObject.position.z > wallGuides[i].position.z) {
+                yawObject.position.z = wallGuides[i].position.z + 0.3;
+            } else {
+                yawObject.position.z = wallGuides[i].position.z - 0.3;
+            }
+        } else {
+            if (yawObject.position.x > wallGuides[i].position.x) {
+                yawObject.position.x = wallGuides[i].position.x + 0.15;
+            } else {
+                yawObject.position.x = wallGuides[i].position.x - 0.15;
+            }
+        }
+    }
+
+    // stair rail catch
+    const railDistX = yawObject.position.x - StairRail.position.x;
+    const railDistZ = yawObject.position.z - StairRail.position.z;
+    const railDist = Math.sqrt(railDistX * railDistX + railDistZ * railDistZ);
+
+    if (railDist <= 0.5 &&
+        yawObject.position.y >= StairRail.position.y - 3.5 &&
+        yawObject.position.y <= StairRail.position.y + 3.5) {
+
+        const pushRatio = 0.5 / railDist;
+        yawObject.position.x = StairRail.position.x + railDistX * pushRatio;
+        yawObject.position.z = StairRail.position.z + railDistZ * pushRatio;
+    }
+}

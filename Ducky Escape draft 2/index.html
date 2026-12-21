@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>Ducky Escape</title>
+        <link rel="stylesheet" href="styles.css">
+        <link href="https://fonts.googleapis.com/css2?family=Creepster&family=Nosifer&display=swap" rel="stylesheet">
+
+        <script type="importmap">
+        {
+            "imports": {
+                "three": "https://unpkg.com/three@0.160.0/build/three.module.js"
+            }
+        }
+        </script>
+    </head>
+
+    <body bgcolor="black">
+        <div id="debugLog"></div>
+
+        <div id="sprintBarContainer">
+            <div id="sprintBarFill"></div>
+            <div id="staminameter">Stamina Meter</div>
+        </div>
+
+        <canvas id="canvas"></canvas>
+
+        <script type="module" src="Javascript Files/var.js"></script>
+        <script type="module" src="Javascript Files/Assets.js"></script>
+        <script type="module" src="Javascript Files/Collision.js"></script>
+        <script type="module" src="Javascript Files/Window.js"></script>
+    </body>
+</html>
