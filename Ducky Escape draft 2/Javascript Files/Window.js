@@ -1,9 +1,6 @@
 import * as THREE from 'https://unpkg.com/three@0.160.0/build/three.module.js';
-import { GLTFLoader } from 'https://unpkg.com/three@0.160.0/examples/jsm/loaders/GLTFLoader.js';
 
 window.THREE = THREE;
-window.GLTFLoader = GLTFLoader;
-window.clock = new THREE.Clock();
 
 window.addEventListener('resize', () => {
     window.WIDTH  = window.innerWidth;
@@ -64,15 +61,6 @@ function init() {
     const canvas = document.getElementById("canvas");
     window.renderer = new THREE.WebGLRenderer({ canvas: canvas });
     window.renderer.setSize(window.WIDTH, window.HEIGHT);
-
-    // Light
-
-    const directionalLight = new THREE.DirectionalLight(0xffffff, 3);
-    directionalLight.position.set(5, 3, 5);
-    directionalLight.target.position.set(0, -7, 0);
-
-    scene.add(directionalLight);
-    scene.add(directionalLight.target);
 
     canvas.addEventListener('click', () => {
         canvas.requestPointerLock();
@@ -136,10 +124,6 @@ function animate() {
 
     velocityY += gravity;
     yawObject.position.y += velocityY;
-
-    if (window.featherballMixer) {
-        window.featherballMixer.update(window.clock.getDelta());
-    }
 
     checkCollision();
 

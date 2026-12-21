@@ -174,40 +174,6 @@ window.loadAssets = function() {
     StairRail.position.x = 4;
 
     scene.add(StairRail);
-
-    // Light
-
-    const lightDuck = new THREE.DirectionalLight(0xffffff, 3);
-    lightDuck.position.set(0, -4, 4);     
-    lightDuck.target.position.set(0, -7, 4);   
-    scene.add(lightDuck);
-    scene.add(lightDuck.target);              
-
-    const gltfLoader = new window.GLTFLoader();
-
-    gltfLoader.load(
-        '/Javascript%20Files/3D%20Objects/Featherball.glb',
-        (gltf) => {
-            window.featherball = gltf.scene;
-
-            featherball.position.set(0, -7, 4);
-            featherball.scale.set(0.3, 0.3, 0.3);
-
-            scene.add(featherball);
-
-            window.featherballMixer = new window.THREE.AnimationMixer(featherball);
-
-            gltf.animations.forEach((clip) => {
-                window.featherballMixer.clipAction(clip).play();
-            });
-
-            console.log("Animations:", gltf.animations);
-        },
-        undefined,
-        (error) => {
-            console.error("FEATHERBALL FAILED", error);
-        }
-    );
     console.log("test");
     console.log("Test 2");
     console.log("Test 5");
