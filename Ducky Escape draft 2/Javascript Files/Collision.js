@@ -235,8 +235,10 @@ window.checkCollision = function() {
         }
     }
 
-    // stairs catch, every step you overlap is checked, lowest step first
-    // feet are 1.5 under the eyes (same as the floor) so stepping onto a stair never pops the camera
+    // stairs catch, resolve against the nearest matching stair only
+    let nearestIndex = -1;
+    let nearestDist = Infinity;
+
     for (let i = 0; i < stairs.length; i++) {
 
         // not near this step, skip
@@ -244,15 +246,29 @@ window.checkCollision = function() {
             yawObject.position.x > stairs[i].position.x + 0.25 ||
             yawObject.position.z < stairs[i].position.z - 0.75 ||
             yawObject.position.z > stairs[i].position.z + 0.75 ||
-            yawObject.position.y <= stairs[i].position.y - 0.25 ||
-            yawObject.position.y - 1.5 >= stairs[i].position.y + 0.25) {
+            yawObject.position.y < stairs[i].position.y - 0.25 ||
+            yawObject.position.y > stairs[i].position.y + 2.75) {
             continue;
         }
 
-        // top, landing on it or stepping up a small ledge (feet at most 0.45 under the top)
+        const dx = yawObject.position.x - stairs[i].position.x;
+        const dy = yawObject.position.y - stairs[i].position.y;
+        const dz = yawObject.position.z - stairs[i].position.z;
+        const dist = dx * dx + dy * dy + dz * dz;
+
+        if (dist < nearestDist) {
+            nearestDist = dist;
+            nearestIndex = i;
+        }
+    }
+
+    if (nearestIndex !== -1) {
+        const i = nearestIndex;
+
+        // top
         if (velocityY <= 0 &&
-            stairs[i].position.y + 0.25 - (yawObject.position.y - 1.5) <= 0.45) {
-            yawObject.position.y = stairs[i].position.y + 1.75;
+            yawObject.position.y >= stairs[i].position.y + 0.2) {
+            yawObject.position.y = stairs[i].position.y + 2.75;
             velocityY = 0;
         }
 
@@ -263,56 +279,49 @@ window.checkCollision = function() {
             velocityY = -0.01;
         }
 
-        // sides, push out the nearest face
+        // sides
         else {
-            const toMinX = yawObject.position.x - (stairs[i].position.x - 0.25);
-            const toMaxX = (stairs[i].position.x + 0.25) - yawObject.position.x;
-            const toMinZ = yawObject.position.z - (stairs[i].position.z - 0.75);
-            const toMaxZ = (stairs[i].position.z + 0.75) - yawObject.position.z;
-            const nearest = Math.min(toMinX, toMaxX, toMinZ, toMaxZ);
-
-            if (nearest === toMinX) {
-                yawObject.position.x = stairs[i].position.x - 0.25;
-            } else if (nearest === toMaxX) {
-                yawObject.position.x = stairs[i].position.x + 0.25;
-            } else if (nearest === toMinZ) {
-                yawObject.position.z = stairs[i].position.z - 0.75;
+            if (Math.abs(yawObject.position.z - stairs[i].position.z) > Math.abs(yawObject.position.x - stairs[i].position.x)) {
+                if (yawObject.position.z > stairs[i].position.z) {
+                    yawObject.position.z = stairs[i].position.z + 0.75;
+                } else {
+                    yawObject.position.z = stairs[i].position.z - 0.75;
+                }
             } else {
-                yawObject.position.z = stairs[i].position.z + 0.75;
+                if (yawObject.position.x > stairs[i].position.x) {
+                    yawObject.position.x = stairs[i].position.x + 0.25;
+                } else {
+                    yawObject.position.x = stairs[i].position.x - 0.25;
+                }
             }
         }
     }
 
     // guides catch
-    // a few passes, pushing out of one post can leave you inside the next
-    for (let pass = 0; pass < 3; pass++) {
-        for (let i = 0; i < wallGuides.length; i++) {
+    for (let i = 0; i < wallGuides.length; i++) {
 
-            // not near this guide, skip
-            if (yawObject.position.x < wallGuides[i].position.x - 0.3 ||
-                yawObject.position.x > wallGuides[i].position.x + 0.3 ||
-                yawObject.position.z < wallGuides[i].position.z - 0.3 ||
-                yawObject.position.z > wallGuides[i].position.z + 0.3 ||
-                yawObject.position.y <= wallGuides[i].position.y - 2 ||
-                yawObject.position.y - 1.5 >= wallGuides[i].position.y + 2) {
-                continue;
-            }
+        // not near this guide, skip
+        if (yawObject.position.x < wallGuides[i].position.x - 0.15 ||
+            yawObject.position.x > wallGuides[i].position.x + 0.15 ||
+            yawObject.position.z < wallGuides[i].position.z - 0.3 ||
+            yawObject.position.z > wallGuides[i].position.z + 0.3 ||
+            yawObject.position.y < wallGuides[i].position.y - 2 ||
+            yawObject.position.y > wallGuides[i].position.y + 2) {
+            continue;
+        }
 
-            // push out, nearest face
-            const toMinX = yawObject.position.x - (wallGuides[i].position.x - 0.3);
-            const toMaxX = (wallGuides[i].position.x + 0.3) - yawObject.position.x;
-            const toMinZ = yawObject.position.z - (wallGuides[i].position.z - 0.3);
-            const toMaxZ = (wallGuides[i].position.z + 0.3) - yawObject.position.z;
-            const nearest = Math.min(toMinX, toMaxX, toMinZ, toMaxZ);
-
-            if (nearest === toMinX) {
-                yawObject.position.x = wallGuides[i].position.x - 0.3;
-            } else if (nearest === toMaxX) {
-                yawObject.position.x = wallGuides[i].position.x + 0.3;
-            } else if (nearest === toMinZ) {
-                yawObject.position.z = wallGuides[i].position.z - 0.3;
-            } else {
+        // push out, shortest side
+        if (Math.abs(yawObject.position.z - wallGuides[i].position.z) > Math.abs(yawObject.position.x - wallGuides[i].position.x)) {
+            if (yawObject.position.z > wallGuides[i].position.z) {
                 yawObject.position.z = wallGuides[i].position.z + 0.3;
+            } else {
+                yawObject.position.z = wallGuides[i].position.z - 0.3;
+            }
+        } else {
+            if (yawObject.position.x > wallGuides[i].position.x) {
+                yawObject.position.x = wallGuides[i].position.x + 0.15;
+            } else {
+                yawObject.position.x = wallGuides[i].position.x - 0.15;
             }
         }
     }
@@ -330,5 +339,4 @@ window.checkCollision = function() {
         yawObject.position.x = StairRail.position.x + railDistX * pushRatio;
         yawObject.position.z = StairRail.position.z + railDistZ * pushRatio;
     }
-}
 }
