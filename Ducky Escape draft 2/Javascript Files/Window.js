@@ -1,4 +1,5 @@
 import * as THREE from 'https://unpkg.com/three@0.160.0/build/three.module.js';
+import { addDuck } from './duck.js';
 
 window.THREE = THREE;
 
@@ -69,6 +70,7 @@ function init() {
     document.addEventListener('mousemove', onMouseMove);
 
     loadAssets();
+    addDuck(scene).catch((err) => console.error("Duck failed to load:", err));
 }
 
 function onMouseMove(e) {
@@ -133,5 +135,4 @@ function animate() {
 console.log("Test3");
 console.log("test 4");
 console.log("Test 6");
-console.log("Test 8");
 console.log("Test 8");
