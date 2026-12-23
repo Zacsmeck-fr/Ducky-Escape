@@ -32,6 +32,7 @@ window.loadAssets = function() {
 
     const geometrynd = new THREE.BoxGeometry(1, 14, 15);
     window.sideWall = new THREE.Mesh(geometrynd, materialnd);
+    window.sideWall2 = new THREE.Mesh(geometrynd, materialnd);
     
     frontwall.position.y = -6.5;
     frontwall.position.z = 0;
@@ -43,7 +44,11 @@ window.loadAssets = function() {
 
     sideWall.position.x = -8;
     sideWall.position.y = -2.5;
-    scene.add(sideWall);
+    scene.add(sideWall); 
+
+    sideWall2.position.x = 7.5;
+    sideWall2.position.y = -2.5;
+    scene.add(sideWall2);
 
     const geometryfloor = new THREE.BoxGeometry(15, 1, 15).toNonIndexed();
     const materialfloor = new THREE.MeshBasicMaterial({ color: "#8a7440" });
