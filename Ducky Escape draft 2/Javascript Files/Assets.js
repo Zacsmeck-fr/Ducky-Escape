@@ -1,38 +1,38 @@
 window.loadAssets = function() {
-
-    // FRONT WALL GEOMETRY
+    
     const geometryst = new THREE.BoxGeometry(15, 7, 1, 32, 32).toNonIndexed();
-
-    // LOAD YELLOW PLASTER TEXTURE
+    const frontwallcolor1 = new THREE.Color("#7a6530");
+    const frontwallcolor2 = new THREE.Color("#efac48");
     const textureLoader = new THREE.TextureLoader();
-
-    const wallTexture = textureLoader.load(
-        'Javascript%20Files/2D%20Objects/WallTexture_1.png'
-    );
-
+    const wallTexture = textureLoader.load('Javascript%20Files/2D%20Objects/WallTexture_1.png');
     wallTexture.colorSpace = THREE.SRGBColorSpace;
     wallTexture.wrapS = THREE.RepeatWrapping;
     wallTexture.wrapT = THREE.RepeatWrapping;
     wallTexture.repeat.set(2, 2);
+    const materialst = new THREE.MeshBasicMaterial({ map: wallTexture });
+    const materialnd = new THREE.MeshBasicMaterial({ color: "#7a6530"});
+    const frontwallcolors = [];
+    const positions = geometryst.attributes.position;
 
-    // FRONT WALL MATERIAL
-    const materialst = new THREE.MeshBasicMaterial({
-        map: wallTexture
-    });
+    for (let i = 0; i < positions.count; i++) {
+        const x = positions.getX(i);
+        let t = (x) / 15;
+        t = t * t * (3 - 2 * t);
+        const mixed = frontwallcolor1.clone().lerp(frontwallcolor2, t);
+        frontwallcolors.push(mixed.r, mixed.g, mixed.b);
+    }
 
-    // SIDE WALL MATERIAL (ORIGINAL)
-    const materialnd = new THREE.MeshBasicMaterial({
-        color: "#7a6530"
-    });
+    geometryst.setAttribute('color', new THREE.Float32BufferAttribute(frontwallcolors, 3));
 
-    // FRONT WALLS
+    const geometrystair = new THREE.BoxGeometry(0.5, 0.5, 1.5);
+    const materialstair = new THREE.MeshBasicMaterial({ color: "#f77151" });
+
     window.frontwall = new THREE.Mesh(geometryst, materialst);
     window.frontwall2 = new THREE.Mesh(geometryst, materialst);
 
-    // SIDE WALL
     const geometrynd = new THREE.BoxGeometry(1, 14, 15);
     window.sideWall = new THREE.Mesh(geometrynd, materialnd);
-
+    
     frontwall.position.y = -6.5;
     frontwall.position.z = 0;
     scene.add(frontwall);
@@ -45,20 +45,8 @@ window.loadAssets = function() {
     sideWall.position.y = -2.5;
     scene.add(sideWall);
 
-
-    // STAIRS
-    const geometrystair = new THREE.BoxGeometry(0.5, 0.5, 1.5);
-    const materialstair = new THREE.MeshBasicMaterial({
-        color: "#f77151"
-    });
-
-
-    // FLOOR
     const geometryfloor = new THREE.BoxGeometry(15, 1, 15).toNonIndexed();
-
-    const materialfloor = new THREE.MeshBasicMaterial({
-        color: "#8a7440"
-    });
+    const materialfloor = new THREE.MeshBasicMaterial({ color: "#8a7440" });
 
     window.floor1 = new THREE.Mesh(geometryfloor, materialfloor);
 
@@ -66,8 +54,6 @@ window.loadAssets = function() {
     floor1.position.z = 0;
     scene.add(floor1);
 
-
-    // CEILING HOLE
     const holeMinX = 1, holeMaxX = 7, holeMinZ = 1, holeMaxZ = 7;
     const floorMinX = -7.5, floorMaxX = 7.5, floorMinZ = -7.5, floorMaxZ = 7.5;
 
@@ -78,15 +64,8 @@ window.loadAssets = function() {
     );
 
     window.ceilLeft = new THREE.Mesh(geometryceilLeft, materialfloor);
-
-    ceilLeft.position.set(
-        (floorMinX + holeMinX) / 2,
-        -3.5,
-        0
-    );
-
+    ceilLeft.position.set((floorMinX + holeMinX) / 2, -3.5, 0);
     scene.add(ceilLeft);
-
 
     const geometryceilRight = new THREE.BoxGeometry(
         floorMaxX - holeMaxX,
@@ -95,15 +74,8 @@ window.loadAssets = function() {
     );
 
     window.ceilRight = new THREE.Mesh(geometryceilRight, materialfloor);
-
-    ceilRight.position.set(
-        (holeMaxX + floorMaxX) / 2,
-        -3.5,
-        0
-    );
-
+    ceilRight.position.set((holeMaxX + floorMaxX) / 2, -3.5, 0);
     scene.add(ceilRight);
-
 
     const geometryceilBack = new THREE.BoxGeometry(
         holeMaxX - holeMinX,
@@ -112,15 +84,12 @@ window.loadAssets = function() {
     );
 
     window.ceilBack = new THREE.Mesh(geometryceilBack, materialfloor);
-
     ceilBack.position.set(
         (holeMinX + holeMaxX) / 2,
         -3.5,
         (floorMinZ + holeMinZ) / 2
     );
-
     scene.add(ceilBack);
-
 
     const geometryceilFront = new THREE.BoxGeometry(
         holeMaxX - holeMinX,
@@ -129,17 +98,13 @@ window.loadAssets = function() {
     );
 
     window.ceilFront = new THREE.Mesh(geometryceilFront, materialfloor);
-
     ceilFront.position.set(
         (holeMinX + holeMaxX) / 2,
         -3.5,
         (holeMaxZ + floorMaxZ) / 2
     );
-
     scene.add(ceilFront);
 
-
-    // STAIR POSITIONS
     window.StepPos = [];
 
     for (let i = 0; i < 35; i++) {
@@ -150,8 +115,6 @@ window.loadAssets = function() {
         ]);
     }
 
-
-    // CREATE STAIRS
     window.stairs = [];
 
     for (let i = 0; i < 35; i++) {
@@ -167,25 +130,13 @@ window.loadAssets = function() {
         window.stairs.push(step);
 
         const stairEdges = new THREE.EdgesGeometry(geometrystair);
-
-        const stairLineMaterial = new THREE.LineBasicMaterial({
-            color: 0x000000
-        });
-
-        const stairOutline = new THREE.LineSegments(
-            stairEdges,
-            stairLineMaterial
-        );
+        const stairLineMaterial = new THREE.LineBasicMaterial({ color: 0x000000 });
+        const stairOutline = new THREE.LineSegments(stairEdges, stairLineMaterial);
 
         step.add(stairOutline);
     }
 
-
-    // INVISIBLE STAIR COLLISION GUIDES
-    const materialguide = new THREE.MeshBasicMaterial({
-        visible: false
-    });
-
+    const materialguide = new THREE.MeshBasicMaterial({ visible: false });
     const geometryguide = new THREE.BoxGeometry(0.3, 4, 0.6);
 
     window.wallGuides = [];
@@ -219,18 +170,10 @@ window.loadAssets = function() {
         window.wallGuides.push(guideInner);
     }
 
-
-    // STAIR RAIL
     const GeometrystairRail = new THREE.CylinderGeometry(0.2, 0.2, 7, 32);
+    const MaterialstairRail = new THREE.MeshBasicMaterial({ color: "#86531d" });
 
-    const MaterialstairRail = new THREE.MeshBasicMaterial({
-        color: "#86531d"
-    });
-
-    window.StairRail = new THREE.Mesh(
-        GeometrystairRail,
-        MaterialstairRail
-    );
+    window.StairRail = new THREE.Mesh(GeometrystairRail, MaterialstairRail);
 
     StairRail.position.y = -6.5;
     StairRail.position.z = 4;
@@ -238,8 +181,7 @@ window.loadAssets = function() {
 
     scene.add(StairRail);
 
-
     console.log("test");
     console.log("Test 2");
     console.log("Test 5");
-};
+}
