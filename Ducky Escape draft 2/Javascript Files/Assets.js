@@ -8,7 +8,7 @@ window.loadAssets = function() {
     const textureLoader = new THREE.TextureLoader();
 
     const wallTexture = textureLoader.load(
-        'textures/yellow-wall.png'
+        '2D Objects/yellow-wall.png'
     );
 
     wallTexture.colorSpace = THREE.SRGBColorSpace;
