@@ -9,8 +9,8 @@ window.loadAssets = function() {
     wallTexture.wrapS = THREE.RepeatWrapping;
     wallTexture.wrapT = THREE.RepeatWrapping;
     wallTexture.repeat.set(2, 2);
-    const materialst = new THREE.MeshBasicMaterial({ map: wallTexture });
-    const materialnd = new THREE.MeshBasicMaterial({ color: "#7a6530"});
+    const materialst = new THREE.MeshBasicMaterial({ map: wallTexture, color: "#b0a090" });    
+    const materialnd = new THREE.MeshBasicMaterial({ map: wallTexture, color: "#b0a090"});
     const frontwallcolors = [];
     const positions = geometryst.attributes.position;
 
