@@ -1,4 +1,3 @@
-
 window.loadAssets = function() {
 
     // FRONT WALL GEOMETRY
@@ -8,7 +7,7 @@ window.loadAssets = function() {
     const textureLoader = new THREE.TextureLoader();
 
     const wallTexture = textureLoader.load(
-        '2D%20Objects/WallTexture_1.png'
+        'Javascript%20Files/2D%20Objects/WallTexture_1.png'
     );
 
     wallTexture.colorSpace = THREE.SRGBColorSpace;
