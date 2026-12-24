@@ -51,7 +51,12 @@ window.loadAssets = function() {
     scene.add(sideWall2);
 
     const geometryfloor = new THREE.BoxGeometry(15, 1, 15).toNonIndexed();
-    const materialfloor = new THREE.MeshBasicMaterial({ color: "#8a7440" });
+    const floorTexture = textureLoader.load('Javascript%20Files/2D%20Objects/CeilingTexture_1.png');
+    floorTexture.colorSpace = THREE.SRGBColorSpace;
+    floorTexture.wrapS = THREE.RepeatWrapping;
+    floorTexture.wrapT = THREE.RepeatWrapping;
+    floorTexture.repeat.set(3, 3);
+    const materialfloor = new THREE.MeshBasicMaterial({ map: floorTexture, color: "#b0a090" });
 
     window.floor1 = new THREE.Mesh(geometryfloor, materialfloor);
 
@@ -130,6 +135,8 @@ window.loadAssets = function() {
             StepPos[i][1],
             StepPos[i][2]
         );
+
+        step.rotation.y = Math.PI / 2 - i * (Math.PI / 12);
 
         scene.add(step);
         window.stairs.push(step);
