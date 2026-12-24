@@ -15,10 +15,10 @@ window.checkCollision = function() {
     // wall blocks
     if (yawObject.position.z >= frontwall.position.z - 0.6 &&
         yawObject.position.z <= frontwall.position.z + 0.6 &&
-        yawObject.position.x >= frontwall.position.x - 7.5 &&
+        yawObject.position.x >= frontwall.position.x - 8.5 &&
         yawObject.position.x <= frontwall.position.x + 7.5 &&
         yawObject.position.y >= frontwall.position.y - 7.5 &&
-        yawObject.position.y <= frontwall.position.y + 7.5) {
+        yawObject.position.y <= frontwall.position.y + 15.5) {
         
         if (yawObject.position.z <=  frontwall.position.z + 0.6 && yawObject.position.z >= frontwall.position.z) {
             yawObject.position.z = frontwall.position.z + 0.61;
@@ -104,53 +104,6 @@ window.checkCollision = function() {
                 yawObject.position.x = ceilLeft.position.x + 4.25;
             } else {
                 yawObject.position.x = ceilLeft.position.x - 4.25;
-            }
-        }
-    }
-
-    // ceiling right, top
-    if (yawObject.position.x >= ceilRight.position.x - 0.5 &&
-        yawObject.position.x <= ceilRight.position.x + 0.5 &&
-        yawObject.position.z >= ceilRight.position.z - 7.5 &&
-        yawObject.position.z <= ceilRight.position.z + 7.5 &&
-        yawObject.position.y >= ceilRight.position.y + 0.2 &&
-        yawObject.position.y <= ceilRight.position.y + 2.75 &&
-        velocityY <= 0) {
-        yawObject.position.y = ceilRight.position.y + 2.75;
-        velocityY = 0;
-    }
-
-    // ceiling right, underside
-    if (yawObject.position.x >= ceilRight.position.x - 0.5 &&
-        yawObject.position.x <= ceilRight.position.x + 0.5 &&
-        yawObject.position.z >= ceilRight.position.z - 7.5 &&
-        yawObject.position.z <= ceilRight.position.z + 7.5 &&
-        yawObject.position.y >= ceilRight.position.y - 0.5 &&
-        yawObject.position.y <= ceilRight.position.y + 0.5 &&
-        velocityY > 0) {
-        yawObject.position.y = ceilRight.position.y - 0.5;
-        velocityY = 0;
-    }
-
-    // ceiling right, sides
-    if (yawObject.position.y >= ceilRight.position.y - 0.5 &&
-        yawObject.position.y <= ceilRight.position.y + 0.5 &&
-        yawObject.position.x >= ceilRight.position.x - 0.5 &&
-        yawObject.position.x <= ceilRight.position.x + 0.5 &&
-        yawObject.position.z >= ceilRight.position.z - 7.5 &&
-        yawObject.position.z <= ceilRight.position.z + 7.5) {
-
-        if (Math.abs(yawObject.position.z - ceilRight.position.z) > Math.abs(yawObject.position.x - ceilRight.position.x)) {
-            if (yawObject.position.z > ceilRight.position.z) {
-                yawObject.position.z = ceilRight.position.z + 7.5;
-            } else {
-                yawObject.position.z = ceilRight.position.z - 7.5;
-            }
-        } else {
-            if (yawObject.position.x > ceilRight.position.x) {
-                yawObject.position.x = ceilRight.position.x + 0.25;
-            } else {
-                yawObject.position.x = ceilRight.position.x - 0.25;
             }
         }
     }
@@ -316,8 +269,8 @@ window.checkCollision = function() {
                 yawObject.position.x > wallGuides[i].position.x + 0.3 ||
                 yawObject.position.z < wallGuides[i].position.z - 0.3 ||
                 yawObject.position.z > wallGuides[i].position.z + 0.3 ||
-                yawObject.position.y <= wallGuides[i].position.y - 2 ||
-                yawObject.position.y - 1.5 >= wallGuides[i].position.y + 2) {
+                yawObject.position.y <= wallGuides[i].position.y - 0.15 ||
+                yawObject.position.y - 1.5 >= wallGuides[i].position.y + 0.15) {
                 continue;
             }
 
