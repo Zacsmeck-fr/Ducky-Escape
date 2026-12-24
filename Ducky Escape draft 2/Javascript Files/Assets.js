@@ -9,8 +9,14 @@ window.loadAssets = function() {
     wallTexture.wrapS = THREE.RepeatWrapping;
     wallTexture.wrapT = THREE.RepeatWrapping;
     wallTexture.repeat.set(2, 2);
+    const wallTexture_2 = textureLoader.load('Javascript%20Files/2D%20Objects/WallTexture_2.png');
+    wallTexture_2.colorSpace = THREE.SRGBColorSpace;
+    wallTexture_2.wrapS = THREE.RepeatWrapping;
+    wallTexture_2.wrapT = THREE.RepeatWrapping;
+    wallTexture_2.repeat.set(0.75,0.75);
     const materialst = new THREE.MeshStandardMaterial({ map: wallTexture, color: "#b0a090" });    
     const materialnd = new THREE.MeshStandardMaterial({ map: wallTexture, color: "#b0a090"});
+    const materialrd = new THREE.MeshStandardMaterial({ map: wallTexture_2, color: "#b0a090"});
     const frontwallcolors = [];
     const positions = geometryst.attributes.position;
 
@@ -29,6 +35,7 @@ window.loadAssets = function() {
 
     window.frontwall = new THREE.Mesh(geometryst, materialst);
     window.frontwall2 = new THREE.Mesh(geometryst, materialst);
+    window.backwall = new THREE.Mesh(geometryst, materialrd);
 
     const geometrynd = new THREE.BoxGeometry(1, 14, 15);
     window.sideWall = new THREE.Mesh(geometrynd, materialnd);
@@ -50,12 +57,16 @@ window.loadAssets = function() {
     sideWall2.position.y = -2.5;
     scene.add(sideWall2);
 
+    backwall.position.y = -6.5;
+    backwall.position.z = 8;
+    scene.add(backwall);
+
     const geometryfloor = new THREE.BoxGeometry(15, 1, 15).toNonIndexed();
     const floorTexture = textureLoader.load('Javascript%20Files/2D%20Objects/CeilingTexture_1.png');
     floorTexture.colorSpace = THREE.SRGBColorSpace;
     floorTexture.wrapS = THREE.RepeatWrapping;
     floorTexture.wrapT = THREE.RepeatWrapping;
-    floorTexture.repeat.set(3, 3);
+    floorTexture.repeat.set(1, 1);
     const materialfloor = new THREE.MeshStandardMaterial({ map: floorTexture, color: "#b0a090" });
 
     window.floor1 = new THREE.Mesh(geometryfloor, materialfloor);
@@ -198,4 +209,5 @@ window.loadAssets = function() {
     console.log("test");
     console.log("Test 2");
     console.log("Test 5");
+    console.log("Test 10");
 }
