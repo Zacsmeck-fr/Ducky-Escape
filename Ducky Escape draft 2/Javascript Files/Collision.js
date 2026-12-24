@@ -253,11 +253,17 @@ window.checkCollision = function() {
     // feet are 1.5 under the eyes (same as the floor) so stepping onto a stair never pops the camera
     for (let i = 0; i < stairs.length; i++) {
 
+        // where you are on this step: localX across it, localZ along it (follows the step if it is turned)
+        const sinR = Math.sin(stairs[i].rotation.y);
+        const cosR = Math.cos(stairs[i].rotation.y);
+        const dx = yawObject.position.x - stairs[i].position.x;
+        const dz = yawObject.position.z - stairs[i].position.z;
+        let localX = dx * cosR - dz * sinR;
+        let localZ = dx * sinR + dz * cosR;
+
         // not near this step, skip
-        if (yawObject.position.x < stairs[i].position.x - 0.25 ||
-            yawObject.position.x > stairs[i].position.x + 0.25 ||
-            yawObject.position.z < stairs[i].position.z - 0.75 ||
-            yawObject.position.z > stairs[i].position.z + 0.75 ||
+        if (localX < -0.25 || localX > 0.25 ||
+            localZ < -0.75 || localZ > 0.75 ||
             yawObject.position.y <= stairs[i].position.y - 0.25 ||
             yawObject.position.y - 1.5 >= stairs[i].position.y + 0.3) {
             continue;
@@ -279,21 +285,24 @@ window.checkCollision = function() {
 
         // sides, push out the nearest face
         else {
-            const toMinX = yawObject.position.x - (stairs[i].position.x - 0.25);
-            const toMaxX = (stairs[i].position.x + 0.25) - yawObject.position.x;
-            const toMinZ = yawObject.position.z - (stairs[i].position.z - 0.75);
-            const toMaxZ = (stairs[i].position.z + 0.75) - yawObject.position.z;
+            const toMinX = localX + 0.25;
+            const toMaxX = 0.25 - localX;
+            const toMinZ = localZ + 0.75;
+            const toMaxZ = 0.75 - localZ;
             const nearest = Math.min(toMinX, toMaxX, toMinZ, toMaxZ);
 
             if (nearest === toMinX) {
-                yawObject.position.x = stairs[i].position.x - 0.25;
+                localX = -0.25;
             } else if (nearest === toMaxX) {
-                yawObject.position.x = stairs[i].position.x + 0.25;
+                localX = 0.25;
             } else if (nearest === toMinZ) {
-                yawObject.position.z = stairs[i].position.z - 0.75;
+                localZ = -0.75;
             } else {
-                yawObject.position.z = stairs[i].position.z + 0.75;
+                localZ = 0.75;
             }
+
+            yawObject.position.x = stairs[i].position.x + localX * cosR + localZ * sinR;
+            yawObject.position.z = stairs[i].position.z - localX * sinR + localZ * cosR;
         }
     }
 
