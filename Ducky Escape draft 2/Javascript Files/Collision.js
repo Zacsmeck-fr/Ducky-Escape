@@ -318,8 +318,8 @@ window.checkCollision = function() {
     const railDist = Math.sqrt(railDistX * railDistX + railDistZ * railDistZ);
 
     if (railDist <= 0.5 &&
-        yawObject.position.y >= StairRail.position.y - 7 &&
-        yawObject.position.y <= StairRail.position.y + 7) {
+        yawObject.position.y >= StairRail.position.y - 3.5 &&
+        yawObject.position.y <= StairRail.position.y + 3.5) {
 
         const pushRatio = 0.5 / railDist;
         yawObject.position.x = StairRail.position.x + railDistX * pushRatio;
