@@ -60,6 +60,25 @@ window.checkCollision = function() {
             yawObject.position.x = sideWall2.position.x - 0.52;
         }
     }
+    if (yawObject.position.z >= backwall.position.z - 0.6 &&
+        yawObject.position.z <= backwall.position.z + 0.6 &&
+        yawObject.position.x >= backwall.position.x - 8.5 &&
+        yawObject.position.x <= backwall.position.x + 7.5 &&
+        yawObject.position.y >= backwall.position.y - 7.5 &&
+        yawObject.position.y <= backwall.position.y + 15.5) {
+        
+        if (yawObject.position.z <=  backwall.position.z + 0.6 && yawObject.position.z >= backwall.position.z) {
+            yawObject.position.z = backwall.position.z + 0.61;
+        }
+        else if (yawObject.position.z <= 8) {
+            yawObject.position.z = backwall.position.z - 0.61;
+            
+        }
+        else {
+            yawObject.position.z = yawObject.position.z;
+        }
+
+    }
 
     // ceiling left, top
     if (yawObject.position.x >= ceilLeft.position.x - 4.5 &&
@@ -217,7 +236,7 @@ window.checkCollision = function() {
         // not near this step, skip
         if (localX < -0.25 || localX > 0.25 ||
             localZ < -0.75 || localZ > 0.75 ||
-            yawObject.position.y <= stairs[i].position.y - 0.25 ||
+            yawObject.position.y <= stairs[i].position.y - 0.4 ||
             yawObject.position.y - 1.5 >= stairs[i].position.y + 0.3) {
             continue;
         }
@@ -231,8 +250,8 @@ window.checkCollision = function() {
 
         // underside
         else if (velocityY > 0 &&
-            yawObject.position.y <= stairs[i].position.y - 0.25) {
-            yawObject.position.y = stairs[i].position.y - 0.26;
+            yawObject.position.y <= stairs[i].position.y - 0.4) {
+            yawObject.position.y = stairs[i].position.y - 0.41;
             velocityY = -0.01;
         }
 
@@ -269,7 +288,7 @@ window.checkCollision = function() {
                 yawObject.position.x > wallGuides[i].position.x + 0.3 ||
                 yawObject.position.z < wallGuides[i].position.z - 0.3 ||
                 yawObject.position.z > wallGuides[i].position.z + 0.3 ||
-                yawObject.position.y <= wallGuides[i].position.y - 0.15 ||
+                yawObject.position.y <= wallGuides[i].position.y - 0.4 ||
                 yawObject.position.y - 1.5 >= wallGuides[i].position.y + 0.15) {
                 continue;
             }
@@ -299,11 +318,12 @@ window.checkCollision = function() {
     const railDist = Math.sqrt(railDistX * railDistX + railDistZ * railDistZ);
 
     if (railDist <= 0.5 &&
-        yawObject.position.y >= StairRail.position.y - 3.5 &&
-        yawObject.position.y <= StairRail.position.y + 3.5) {
+        yawObject.position.y >= StairRail.position.y - 7 &&
+        yawObject.position.y <= StairRail.position.y + 7) {
 
         const pushRatio = 0.5 / railDist;
         yawObject.position.x = StairRail.position.x + railDistX * pushRatio;
         yawObject.position.z = StairRail.position.z + railDistZ * pushRatio;
     }
 }
+console.log("Test10");
