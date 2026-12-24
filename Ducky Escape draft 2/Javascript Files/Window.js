@@ -63,6 +63,21 @@ function init() {
     window.renderer = new THREE.WebGLRenderer({ canvas: canvas });
     window.renderer.setSize(window.WIDTH, window.HEIGHT);
 
+    // Light
+
+    const ambient = new THREE.AmbientLight(0xffffff, 0.6);
+    scene.add(ambient);
+
+    // lamp in the lower room
+    const lowerLamp = new THREE.PointLight(0xffd9a0, 40, 14);   // colour, strength, reach
+    lowerLamp.position.set(0, -5.5, 4);
+    scene.add(lowerLamp);
+
+    // lamp in the upper room
+    const upperLamp = new THREE.PointLight(0xffd9a0, 40, 14);
+    upperLamp.position.set(0, 1, 4);
+    scene.add(upperLamp);
+
     canvas.addEventListener('click', () => {
         canvas.requestPointerLock();
     });
